@@ -4,6 +4,8 @@
 
 #include <string.h>
 
+// Пауза после передачи: 1 мс — это 115 битов на 115 200 бит/с, дольше 32 битов,
+// после которых приёмник сообщает о последних байтах
 #define QUIET_US 1000
 
 typedef enum {
@@ -47,6 +49,7 @@ void uart_task_handle(void)
     {
     case UART_STATE_IDLE:
         break;
+
     case UART_STATE_SEND:
         while (tx_sent < tx_size && platform_uart_put(tx_uart, tx_data[tx_sent]))
         {
@@ -59,6 +62,7 @@ void uart_task_handle(void)
             state = UART_STATE_QUIET;
         }
         break;
+
     case UART_STATE_QUIET:
         if (systime_us() - quiet_start_us >= QUIET_US)
         {
@@ -67,7 +71,10 @@ void uart_task_handle(void)
             uint32_t errors = platform_uart_errors(rx_uart);
 
             state = UART_STATE_IDLE;
-            callback(rx_data, size, errors);
+            if (callback != NULL)
+            {
+                callback(rx_data, size, errors);
+            }
         }
         break;
     }

@@ -9,58 +9,62 @@ project(331_uart)
 
 pico_sdk_init()
 
-add_compile_options(-Wall)
-
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
+# Предупреждения компилятора должны прийти и в библиотеки
+add_compile_options(-Wall)
+
+# 1. Железо прибора: единственное место проекта с SDK
 add_library(platform STATIC
     platform/platform.c
 )
-
 target_include_directories(platform PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
-
 target_link_libraries(platform PRIVATE
     pico_stdlib
     hardware_adc
-    hardware_uart
-    hardware_irq
     hardware_dma
+    hardware_uart
 )
 
-target_compile_definitions(platform PRIVATE
-    DEVICE_BOARD="${PICO_BOARD}"
-)
+# Выключатель профилирования: 1 — включено, 0 — выключено.
+# Проверка курса переключает значение в этой строке и собирает проект заново.
+target_compile_definitions(profiling PUBLIC PROFILING_ENABLED=1)
 
+# 2. Логика прибора: задачи и команды, СТРОГО БЕЗ SDK
 add_library(logic STATIC
-    logic/api/api.c
-    logic/api/api-callbacks.c
     logic/led-task/led-task.c
     logic/button-task/button-task.c
     logic/pi-task/pi-task.c
     logic/edge-task/edge-task.c
     logic/uart-task/uart-task.c
     logic/block-task/block-task.c
+    logic/api/api.c
+    logic/api/api-callbacks.c
 )
 
 target_include_directories(logic PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/logic
-    ${CMAKE_CURRENT_SOURCE_DIR}
-)
-
-target_link_libraries(logic PRIVATE
-    device
-    logging
-    profiling
-    systime
-    platform
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/api
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/led-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/button-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/pi-task
 )
 
 target_link_libraries(logic PUBLIC
     stdio_text_protocol
 )
 
+target_link_libraries(logic PRIVATE
+    platform
+    device
+    logging
+    profiling
+    systime
+)
+
+# 3. Исполняемый файл проекта
 add_executable(${PROJECT_NAME}
     main.c
 )
@@ -69,15 +73,20 @@ target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     platform
     logic
-    logging
     device
+    logging
+    stdio_text_protocol
     profiling
     systime
-    stdio_text_protocol
 )
 
-target_compile_definitions(profiling PUBLIC
-    PROFILING_ENABLED=1
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/platform
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/api
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/led-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/button-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/pi-task
 )
 
 pico_enable_stdio_usb(${PROJECT_NAME} 1)

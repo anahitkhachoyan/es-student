@@ -1,44 +1,31 @@
-#include "block-task/block-task.h"
+#include "block-task.h"
 #include "platform/platform.h"
+#include <stddef.h>
 
-typedef enum {
-    BLOCK_IDLE,
-    BLOCK_RUN,
-} block_state_t;
+static block_task_callback_t block_callback = NULL;
+static uint32_t block_count = 0;
 
-static block_state_t state = BLOCK_IDLE;
-static block_task_callback_t callback;
-
-bool block_task_start(uint32_t count, block_task_callback_t on_done)
+bool block_task_start(uint32_t count, block_task_callback_t on_block)
 {
-    if (state != BLOCK_IDLE)
+    if (block_callback != NULL || !platform_block_start(count))
     {
         return false;
     }
 
-    if (!platform_block_start(count))
-    {
-        return false;
-    }
-
-    callback = on_done;
-    state = BLOCK_RUN;
+    block_count = count;
+    block_callback = on_block;
     return true;
 }
 
 void block_task_handle(void)
 {
-    if (state != BLOCK_RUN)
+    if (block_callback == NULL || !platform_block_done())
     {
         return;
     }
 
-    if (platform_block_done())
-    {
-        state = BLOCK_IDLE;
-        if (callback != NULL)
-        {
-            callback(true);
-        }
-    }
+    // функцию забываем до вызова: она сама может запустить следующий захват
+    block_task_callback_t callback = block_callback;
+    block_callback = NULL;
+    callback(platform_block_samples(), block_count, platform_block_time_us());
 }

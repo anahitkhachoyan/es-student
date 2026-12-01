@@ -1,32 +1,33 @@
 #include <stdio.h>
-#include "firmware.h"
+#include <string.h>
 #include "logging/log.h"
+#include "device/device.h"
+#include "firmware.h"
+#include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
-#include "api/api.h"
+#include "systime/systime.h"
 #include "platform/platform.h"
-#include "led-task/led-task.h"
-#include "button-task/button-task.h"
-#include "pi-task/pi-task.h"
+#include "api/api.h"
+#include "led-task.h"
+#include "button-task.h"
+#include "pi-task.h"
 #include "edge-task/edge-task.h"
 #include "uart-task/uart-task.h"
 #include "block-task/block-task.h"
-#include "profiling/profiling.h"
 
-typedef enum {
+enum {
     STOPWATCH_LOOP,
     STOPWATCH_COMMAND,
     STOPWATCH_LED,
     STOPWATCH_BUTTON,
     STOPWATCH_PI,
     STOPWATCH_EDGE,
-    STOPWATCH_UART,
-    STOPWATCH_BLOCK,
-} stopwatch_id_t;
+    STOPWATCH_UART
+};
 
-int main(void)
+int main()
 {
     platform_init();
-    LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
 
     profiling_stopwatch_init(STOPWATCH_LOOP, "loop");
     profiling_stopwatch_init(STOPWATCH_COMMAND, "command");
@@ -35,29 +36,29 @@ int main(void)
     profiling_stopwatch_init(STOPWATCH_PI, "pi");
     profiling_stopwatch_init(STOPWATCH_EDGE, "edge");
     profiling_stopwatch_init(STOPWATCH_UART, "uart");
-    profiling_stopwatch_init(STOPWATCH_BLOCK, "block");
 
     stdio_text_protocol_init();
-    led_task_init();
+
+    led_task_init(platform_led_set);
+    button_task_init(platform_button_read, led_task_next_state);
     pi_task_init();
 
-    button_task_init(PLATFORM_BUTTON_1, led_task_next_state);
+    api_init(systime_ms);
+
+    LOG_INF("Starting %s v%s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
 
     while (1)
     {
         profiling_start(STOPWATCH_LOOP);
 
-        profiling_start(STOPWATCH_COMMAND);
-        const command_t *command = stdio_text_protocol_handle();
-        if (command != NULL) api_handle(command);
-        profiling_stop(STOPWATCH_COMMAND);
+        uint64_t now_us = systime_us();
 
         profiling_start(STOPWATCH_LED);
-        led_task_handle();
+        led_task_handle(now_us);
         profiling_stop(STOPWATCH_LED);
 
         profiling_start(STOPWATCH_BUTTON);
-        button_task_handle();
+        button_task_handle(platform_button_read(), now_us);
         profiling_stop(STOPWATCH_BUTTON);
 
         profiling_start(STOPWATCH_PI);
@@ -72,10 +73,18 @@ int main(void)
         uart_task_handle();
         profiling_stop(STOPWATCH_UART);
 
-        profiling_start(STOPWATCH_BLOCK);
         block_task_handle();
-        profiling_stop(STOPWATCH_BLOCK);
+
+        profiling_start(STOPWATCH_COMMAND);
+        const command_t *command = stdio_text_protocol_handle();
+        if (command != NULL)
+        {
+            api_handle(command);
+        }
+        profiling_stop(STOPWATCH_COMMAND);
 
         profiling_stop(STOPWATCH_LOOP);
     }
+
+    return 0;
 }

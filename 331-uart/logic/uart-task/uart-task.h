@@ -10,6 +10,7 @@
 
 typedef void (*uart_task_callback_t)(const uint8_t *data, size_t size, uint32_t errors);
 
+// false — обмен уже идёт или байтов больше UART_TASK_MAX
 bool uart_task_start(platform_uart_t tx, platform_uart_t rx, const uint8_t *data, size_t size,
                      uart_task_callback_t on_done);
 
