@@ -1,13 +1,34 @@
 #include "api.h"
+#include "api-commands.h"
 #include <stdio.h>
 #include <string.h>
-#include "api-commands.h"
+
+static api_uptime_cb_t s_uptime_cb = NULL;
+
+void api_init(api_uptime_cb_t uptime_cb)
+{
+    s_uptime_cb = uptime_cb;
+}
+
+uint64_t api_get_uptime(void)
+{
+    if (s_uptime_cb != NULL)
+    {
+        return s_uptime_cb();
+    }
+    return 0;
+}
 
 void api_handle(const command_t *command)
 {
     if (command->truncated)
     {
         printf("error: command longer than 63 characters or 4 arguments\n");
+        return;
+    }
+
+    if (command->name == NULL || command->name[0] == '\0')
+    {
         return;
     }
 
@@ -25,10 +46,14 @@ void api_handle(const command_t *command)
     {
         if (strcmp(command->name, api_commands[i].name) == 0)
         {
-            api_commands[i].callback(command);
+            if (api_commands[i].callback != NULL)
+            {
+                api_commands[i].callback(command);
+            }
             return;
         }
     }
 
+    // Формат строго по ТЗ: одинарные кавычки вокруг имени команды, без угловых скобок
     printf("error: unknown command '%s', try help\n", command->name);
 }
