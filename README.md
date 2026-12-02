@@ -85,6 +85,7 @@
 | 3.2.5 | [![3.2.5](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-5.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-5.yml) |
 | 3.2.6 | [![3.2.6](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-6.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-6.yml) |
 | 3.2.7 | [![3.2.7](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-7.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-7.yml) |
+| 3.2.7d | [![3.2.7d](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-7d.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-2-7d.yml) |
 
 ### Модуль 3.3
 | Задание | Статус |
@@ -94,3 +95,12 @@
 | 3.3.3 | [![3.3.3](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-3.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-3.yml) |
 | 3.3.4 | [![3.3.4](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-4.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-4.yml) |
 | 3.3.5 | [![3.3.5](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-5.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-3-3-5.yml) |
+
+### Модуль 4.1
+| Задание | Статус |
+| :--- | :--- |
+| 4.1.1 | [![4.1.1](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-1.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-1.yml) |
+| 4.1.2 | [![4.1.2](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-2.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-2.yml) |
+| 4.1.3 | [![4.1.3](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-3.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-3.yml) |
+| 4.1.4 | [![4.1.4](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-4.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-4.yml) |
+| 4.1.5 | [![4.1.5](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-5.yml/badge.svg)](https://github.com/anahitkhachoyan/es-student/actions/workflows/check-4-1-5.yml) |
