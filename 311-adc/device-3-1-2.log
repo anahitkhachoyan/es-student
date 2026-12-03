@@ -3,28 +3,28 @@
 устройство: 2e8a:000a
 серийный номер: E663682593365138
 порт: COM6
-начало: 2026-11-01T15:33:07
+начало: 2026-12-03T18:51:56
    0.000 --> 
-   0.546 --> info
-   0.609 <-- info
-   0.609 <-- name: es-adc
-   0.609 <-- version: 1.0.0
-   0.609 <-- project: 311-adc
-   0.609 <-- repo: https://github.com/anahitkhachoyan/es-student
-   0.609 <-- board: pico
-   0.609 <-- serial: E663682593365138
-   0.609 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   0.609 <-- pico-sdk: 2.3.0
-   1.546 --> get_temp
-   1.609 <-- get_temp
-   1.609 <-- temp: 28.1 C
-   2.546 --> get_temp
-   2.609 <-- get_temp
-   2.609 <-- temp: 28.5 C
-   3.546 --> get_temp
-   3.609 <-- get_temp
-   3.609 <-- temp: 28.5 C
-   4.546 --> get_voltage
+   0.500 --> info
+   0.562 <-- info
+   0.562 <-- name: es-adc
+   0.562 <-- version: 1.2.0
+   0.562 <-- project: 311-adc
+   0.562 <-- repo: https://github.com/anahitkhachoyan/es-student
+   0.562 <-- board: pico
+   0.562 <-- serial: E663682593365138
+   0.562 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   0.562 <-- pico-sdk: 2.3.0
+   1.500 --> get_temp
+   1.562 <-- get_temp
+   1.562 <-- temp: 22.9 C
+   2.500 --> get_temp
+   2.562 <-- get_temp
+   2.562 <-- temp: 23.9 C
+   3.500 --> get_temp
+   3.562 <-- get_temp
+   3.562 <-- temp: 23.9 C
+   4.547 --> get_voltage
    4.609 <-- get_voltage
-   4.609 <-- voltage: 0.597 V
+   4.609 <-- voltage: 0.620 V
 итог: отправлено кадров 6, принято строк 17
